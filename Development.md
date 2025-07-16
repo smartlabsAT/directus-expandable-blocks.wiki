@@ -678,4 +678,4 @@ sequenceDiagram
 
 ---
 
-> **Next**: See [[Examples|08-Examples]] for practical implementations or check the [[Contributing|09-Contributing]] guide
+> **Next**: See [[Examples]] for practical implementations or check the [[Contributing]] guide

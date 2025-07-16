@@ -712,4 +712,4 @@ function debugLog(action: string, data?: any) {
 
 ---
 
-> **Next**: Learn about [[API Integration|06-API-Integration]] or explore [[Development|07-Development]] guide
+> **Next**: Learn about [[API Integration]] or explore [[Development]] guide

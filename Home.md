@@ -65,4 +65,4 @@ Unlike other block editors, this extension **works directly with Directus' nativ
 
 ---
 
-> 💡 **Need Help?** Check our [[Examples|08-Examples]] or open an [issue on GitHub](https://github.com/smartlabsAT/directus-expandable-blocks/issues/new).
+> 💡 **Need Help?** Check our [[Examples]] or open an [issue on GitHub](https://github.com/smartlabsAT/directus-expandable-blocks/issues/new).

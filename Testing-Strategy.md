@@ -397,4 +397,4 @@ afterEach(() => {
 
 ---
 
-> **Related**: [[Development|07-Development]] | [[Contributing|09-Contributing]]
+> **Related**: [[Development]] | [[Contributing]]

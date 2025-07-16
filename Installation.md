@@ -204,4 +204,4 @@ Then restart Directus.
 
 ---
 
-> **Next Steps**: After installation, proceed to [[Configuration|03-Configuration]] to set up your first expandable blocks field.
+> **Next Steps**: After installation, proceed to [[Configuration]] to set up your first expandable blocks field.

@@ -682,4 +682,4 @@ sequenceDiagram
 
 ---
 
-> **Next**: Explore the [[Development|07-Development]] guide or see [[Examples|08-Examples]]
+> **Next**: Explore the [[Development]] guide or see [[Examples]]

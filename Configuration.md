@@ -229,4 +229,4 @@ The interface automatically adapts to screen size:
 
 ---
 
-> **Next**: Learn about the [[Architecture Overview|04-Architecture-Overview]] or see [[Examples|08-Examples]] for practical implementations.
+> **Next**: Learn about the [[Architecture Overview]] or see [[Examples]] for practical implementations.
