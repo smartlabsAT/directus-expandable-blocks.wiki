@@ -6,14 +6,14 @@ This page outlines the future development plans for Directus Expandable Blocks.
 
 ### Released Versions
 
-- ✅ **v1.0.0** - Initial Release (July 2025)
-- ✅ **v1.0.1** - Bug Fixes
-- ✅ **v1.0.2** - PostgreSQL Fixes
-- ✅ **v1.0.3** - Save & Sort Fixes
-- ✅ **v1.0.4** - TypeScript Improvements
-- ✅ **v1.0.5** - Icon Update
-- ✅ **v1.0.6** - Preview Property Fix
 - ✅ **v1.0.7** - Collection Detection & UI Improvements
+- ✅ **v1.0.6** - Preview Property Fix
+- ✅ **v1.0.5** - Icon Update
+- ✅ **v1.0.4** - TypeScript Improvements
+- ✅ **v1.0.3** - Save & Sort Fixes
+- ✅ **v1.0.2** - PostgreSQL Fixes
+- ✅ **v1.0.1** - Bug Fixes
+- ✅ **v1.0.0** - Initial Release (July 2025)
 
 ### 🚧 v2.0.0 - AI-Powered Features (Q3 2025)
 
