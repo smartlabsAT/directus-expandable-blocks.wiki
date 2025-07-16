@@ -148,7 +148,7 @@ Include:
 ```markdown
 **Environment:**
 - Directus: v11.0.0
-- Extension: v1.0.6
+- Extension: v1.0.7
 - Browser: Chrome 120
 - OS: macOS 14
 

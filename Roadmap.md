@@ -13,6 +13,7 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - ✅ **v1.0.4** - TypeScript Improvements
 - ✅ **v1.0.5** - Icon Update
 - ✅ **v1.0.6** - Preview Property Fix
+- ✅ **v1.0.7** - Collection Detection & UI Improvements
 
 ### 🚧 v2.0.0 - AI-Powered Features (Q3 2025)
 
