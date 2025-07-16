@@ -1,66 +1,66 @@
 # Directus Expandable Blocks
 
 ## 🏠 Getting Started
-- [[Home|01-Home]]
-- [[Installation|02-Installation]]
-- [[Configuration|03-Configuration]]
+- [[Home]]
+- [[Installation]]
+- [[Configuration]]
 
 ## 📖 Core Documentation
-- [[Architecture Overview|04-Architecture-Overview]]
+- [[Architecture Overview|Architecture-Overview]]
   - Component Structure
   - TypeScript Architecture
   - Native Integration
-- [[Data Flow|05-Data-Flow]]
+- [[Data Flow|Data-Flow]]
   - M2A Challenge
   - State Management
   - Critical Timing
-- [[API Integration|06-API-Integration]]
+- [[API Integration|API-Integration]]
   - Store Architecture
   - Form Integration
   - Reactive Updates
 
 ## 🚀 Advanced Topics
-- [[Advanced Features|13-Advanced-Features]]
+- [[Advanced Features|Advanced-Features]]
   - Permission Controls
   - Block Actions
   - Performance Features
-- [[UI/UX Design|14-UI-UX-Design]]
+- [[UI/UX Design|UI-UX-Design]]
   - Design Philosophy
   - CSS Architecture
   - Animations
-- [[Security|15-Security]]
+- [[Security]]
   - Permission System
   - XSS Prevention
   - Best Practices
-- [[Type Definitions|16-Type-Definitions]]
+- [[Type Definitions|Type-Definitions]]
   - Core Interfaces
   - State Types
   - Utility Types
 
 ## 🛠️ Development
-- [[Development|07-Development]]
+- [[Development]]
   - Setup & Debugging
   - Best Practices
   - Common Issues
   - Troubleshooting
-- [[Testing Strategy|12-Testing-Strategy]]
+- [[Testing Strategy|Testing-Strategy]]
   - Unit Testing
   - E2E Testing
   - Coverage
-- [[Migration Guide|17-Migration-Guide]]
+- [[Migration Guide|Migration-Guide]]
   - From Standard M2A
   - Version Compatibility
   - Troubleshooting
 
 ## 💡 Resources
-- [[Examples|08-Examples]]
-- [[Contributing|09-Contributing]]
-- [[Roadmap|10-Roadmap]]
-- [[Changelog|11-Changelog]]
-- [[Future Enhancements|18-Future-Enhancements]]
+- [[Examples]]
+- [[Contributing]]
+- [[Roadmap]]
+- [[Changelog]]
+- [[Future Enhancements|Future-Enhancements]]
   - Planned Features
   - Community Suggestions
-- [[Architecture Insights|19-Architecture-Insights]]
+- [[Architecture Insights|Architecture-Insights]]
   - Key Insights
   - Design Principles
 
