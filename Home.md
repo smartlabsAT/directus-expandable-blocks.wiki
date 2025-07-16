@@ -18,20 +18,20 @@ Unlike other block editors, this extension **works directly with Directus' nativ
 ## 📚 Documentation Structure
 
 ### Getting Started
-- [[Installation|02-Installation]] - How to install the extension
-- [[Configuration|03-Configuration]] - Setting up and configuring the interface
-- [[Examples|08-Examples]] - Practical usage examples
+- [[Installation]] - How to install the extension
+- [[Configuration]] - Setting up and configuring the interface
+- [[Examples]] - Practical usage examples
 
 ### Technical Documentation
-- [[Architecture Overview|04-Architecture-Overview]] - Core concepts and design
-- [[Data Flow|05-Data-Flow]] - Understanding state management
-- [[API Integration|06-API-Integration]] - Working with Directus APIs
-- [[Development|07-Development]] - Debugging and development guide
+- [[Architecture Overview]] - Core concepts and design
+- [[Data Flow]] - Understanding state management
+- [[API Integration]] - Working with Directus APIs
+- [[Development]] - Debugging and development guide
 
 ### Project Information
-- [[Contributing|09-Contributing]] - How to contribute to the project
-- [[Roadmap|10-Roadmap]] - Future plans and upcoming features
-- [[Changelog|11-Changelog]] - Version history and changes
+- [[Contributing]] - How to contribute to the project
+- [[Roadmap]] - Future plans and upcoming features
+- [[Changelog]] - Version history and changes
 
 ## ✨ Core Features
 
