@@ -2,6 +2,25 @@
 
 All notable changes to the Directus Expandable Blocks extension are documented here.
 
+## [1.0.8] - 2025-07-17
+
+### Fixed
+- **Deep Equality Checking**: Implemented deepEqual function for proper object comparison in dirty state detection
+- **isDirty State Persistence**: Fixed bug where isDirty state persisted after reverting changes
+- **Paste Detection**: Fixed incorrect paste detection when adding new blocks
+- **Sorting State After Save**: Blocks no longer incorrectly remain dirty after saving when only positions changed
+- **Deleted Blocks Position**: Removed deleted blocks from originalItemOrder to prevent false position change detections
+- **TypeError Prevention**: Added type check before using 'in' operator in extractItemTitle helper
+- **Internal Update Handling**: Added isInternalUpdate flag to all functions that emit changes to prevent watch conflicts
+
+### Added
+- **Visual NEW Indicator**: New unsaved blocks now display a green pulsing dot instead of the blue dirty indicator
+- **Disabled State for Discard**: "Discard Changes" option now appears disabled when no changes are present
+
+### Changed
+- **Add Block Button Style**: Updated button design to match Directus M2A interface style
+- **Status Dropdown Behavior**: Fixed immediate API save on status changes (Issue #6) - changes now wait for global save
+
 ## [1.0.7] - 2025-07-16
 
 ### Fixed
