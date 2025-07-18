@@ -46,137 +46,6 @@ This guide covers all configuration options for the Expandable Blocks interface.
 | **Show Fields Filter** | Array | `null` | Specify which fields to display in inline editor |
 | **Allowed Collections** | Array | `[]` | Which collections can be used as blocks |
 
-## 🎨 Field Configuration
-
-### Filtering Fields
-
-Control which fields appear in the expandable editor:
-
-```json
-{
-  "field_filter": {
-    "content_text": ["title", "content", "alignment"],
-    "content_image": ["image", "caption", "alt_text"],
-    "content_video": ["video_url", "title", "autoplay"]
-  }
-}
-```
-
-### Custom Labels
-
-Override field labels:
-
-```json
-{
-  "custom_labels": {
-    "title": "Headline",
-    "content": "Body Text",
-    "video_url": "YouTube/Vimeo URL"
-  }
-}
-```
-
-## 📋 Example Configurations
-
-### Blog Post Blocks
-
-```javascript
-{
-  // Interface options
-  "interface": "expandable-blocks",
-  "options": {
-    "enableSorting": true,
-    "accordionMode": true,
-    "startExpanded": false,
-    "showItemId": true,
-    "isAllowedDuplicate": true,
-    "maxBlocks": 20
-  }
-}
-```
-
-### Landing Page Builder
-
-```javascript
-{
-  "interface": "expandable-blocks",
-  "options": {
-    "enableSorting": true,
-    "compactMode": false,
-    "startExpanded": true,
-    "isAllowedDelete": true,
-    "isAllowedDuplicate": true,
-    "showItemId": false
-  }
-}
-```
-
-### Fixed Layout
-
-```javascript
-{
-  "interface": "expandable-blocks",
-  "options": {
-    "enableSorting": false,
-    "isAllowedDelete": false,
-    "isAllowedDuplicate": false,
-    "maxBlocks": 5,
-    "accordionMode": false
-  }
-}
-```
-
-## 🏗️ Collection Setup
-
-### Recommended Block Collections
-
-#### Text Block
-```yaml
-Collection: content_text
-Fields:
-  - title (string)
-  - subtitle (string)
-  - content (text/wysiwyg)
-  - alignment (dropdown: left/center/right)
-  - status (dropdown: draft/published)
-```
-
-#### Image Block
-```yaml
-Collection: content_image
-Fields:
-  - image (file)
-  - caption (string)
-  - alt_text (string)
-  - link (string)
-  - alignment (dropdown: left/center/right/full)
-```
-
-#### Call to Action
-```yaml
-Collection: content_cta
-Fields:
-  - title (string)
-  - description (text)
-  - button_text (string)
-  - button_link (string)
-  - button_style (dropdown: primary/secondary)
-```
-
-### Junction Collection
-
-Directus automatically creates a junction collection:
-
-```yaml
-Collection: [parent]_blocks
-Fields:
-  - id (primary key)
-  - [parent]_id (foreign key)
-  - collection (string)
-  - item (foreign key)
-  - sort (integer)
-```
-
 ## 🎯 Status Management
 
 ### Built-in Status Field
@@ -203,22 +72,14 @@ The interface will show status indicators:
 - 🟡 Draft (yellow)
 - 🔴 Archived (red)
 
-
 ## 🎨 Styling
 
-### CSS Variables
+The extension uses Directus theme variables for consistent styling:
 
-Customize appearance with CSS variables:
-
-```css
-.expandable-blocks {
-  --eb-primary-color: #00C897;
-  --eb-border-radius: 8px;
-  --eb-spacing: 16px;
-  --eb-transition: 0.2s ease;
-}
-```
-
+- Automatically adapts to light/dark themes
+- Respects custom Directus theme settings
+- Uses standard Directus spacing and colors
+- No custom CSS variables needed
 
 ## 📱 Responsive Behavior
 
@@ -229,4 +90,4 @@ The interface automatically adapts to screen size:
 
 ---
 
-> **Next**: Learn about the [[Architecture Overview]] or see [[Examples]] for practical implementations.
+> **Next**: Learn about the [[Architecture Overview]] or check the [[Development]] guide.
