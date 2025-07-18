@@ -1,68 +1,45 @@
 # Directus Expandable Blocks Wiki
 
-Welcome to the **Directus Expandable Blocks** documentation! This wiki provides comprehensive information about using, configuring, and developing with our M2A interface extension.
+Welcome to the **Directus Expandable Blocks** documentation! A powerful M2A interface extension with inline expandable editing.
 
 ## 🎯 What is Expandable Blocks?
 
-A powerful M2A (Many-to-Any) interface for Directus with inline expandable editing that seamlessly integrates with Directus' native save system.
+A Vue 3 interface for Directus that enables inline editing of M2A (Many-to-Any) relationships without custom API calls. Works seamlessly with Directus' native save system.
 
 ### Key Benefits
+- ✅ **No custom API calls** - Uses Directus' built-in functionality
+- ✅ **Native Save & Stay** - Works with all save options
+- ✅ **Proper Dirty State** - Accurate change tracking
+- ✅ **Modular Architecture** - Clean composables pattern
 
-Unlike other block editors, this extension **works directly with Directus' native form system**:
-- ✅ **No custom API calls** - Uses Directus' built-in save/revert functionality
-- ✅ **Native Save & Stay** - Works perfectly with Directus' save options
-- ✅ **Global Discard** - Integrates with Directus' "Discard Changes" button
-- ✅ **Proper Dirty State** - Save button only appears when changes exist
-- ✅ **No Data Loss** - All changes tracked through Directus' form state
-
-## 📚 Documentation Structure
+## 📚 Documentation
 
 ### Getting Started
-- [[Installation]] - How to install the extension
-- [[Configuration]] - Setting up and configuring the interface
-- [[Examples]] - Practical usage examples
+- [[Installation]] - Setup guide
+- [[Configuration]] - Options and settings
 
-### Technical Documentation
+### Technical Docs
 - [[Architecture Overview]] - Core concepts and design
-- [[Data Flow]] - Understanding state management
-- [[API Integration]] - Working with Directus APIs
-- [[Development]] - Debugging and development guide
+- [[Data Flow]] - State management explained
+- [[API Integration]] - Directus store integration
 
-### Project Information
-- [[Contributing]] - How to contribute to the project
-- [[Roadmap]] - Future plans and upcoming features
-- [[Changelog]] - Version history and changes
+### Development
+- [[Development]] - Setup and debugging
+- [[Contributing]] - How to contribute
 
-## ✨ Core Features
-
-### Interface Capabilities
-- **Inline Expandable Editing** - Edit content without opening modals
-- **Drag & Drop Sorting** - Intuitive block reordering
-- **Smart Dirty State** - Efficient change tracking
-- **Status Management** - Visual workflow indicators
-- **Multiple View Modes** - Compact and expanded views
-- **Keyboard Navigation** - Full accessibility support
-
-### Advanced Features
-- **Nested M2A Support** - Complex relationship handling
-- **Custom Field Filtering** - Control visible fields
-- **Template System** - Pre-configured blocks
-- **Import/Export** - Share blocks between projects
+### Additional Resources
+- [[UI-UX-Design]] - Interface design
+- [[Security]] - Security considerations
+- [[Type-Definitions]] - TypeScript types
+- [[Roadmap]] - Future plans
+- [[Changelog]] - Version history
 
 ## 🚀 Quick Links
 
 - [GitHub Repository](https://github.com/smartlabsAT/directus-expandable-blocks)
 - [NPM Package](https://www.npmjs.com/package/directus-extension-expandable-blocks)
 - [Issue Tracker](https://github.com/smartlabsAT/directus-expandable-blocks/issues)
-- [Latest Release](https://github.com/smartlabsAT/directus-expandable-blocks/releases/latest)
-
-## 📊 Current Status
-
-- **Version**: 1.0.6
-- **Directus Compatibility**: v11.0.0+
-- **License**: MIT
-- **Status**: Production Ready
 
 ---
 
-> 💡 **Need Help?** Check our [[Examples]] or open an [issue on GitHub](https://github.com/smartlabsAT/directus-expandable-blocks/issues/new).
+> 💡 **Need Help?** Open an [issue on GitHub](https://github.com/smartlabsAT/directus-expandable-blocks/issues/new).

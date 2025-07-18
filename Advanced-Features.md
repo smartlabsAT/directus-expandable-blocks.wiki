@@ -2,21 +2,7 @@
 
 This page covers the advanced functionality and capabilities of the Expandable Blocks extension.
 
-## 🔒 Permission Controls
 
-The extension provides granular permission controls that can be configured per field:
-
-```typescript
-interface PermissionOptions {
-  isAllowedDelete?: boolean;     // Can delete blocks
-  isAllowedDuplicate?: boolean;  // Can duplicate blocks
-  maxBlocks?: number | null;     // Maximum blocks allowed
-}
-```
-
-### Auto-hiding Menu
-
-The three-dot menu automatically hides when both delete and duplicate permissions are disabled, creating a cleaner interface for read-only scenarios.
 
 ## 🎯 Block-Level Actions
 
@@ -98,18 +84,6 @@ The extension seamlessly integrates with Directus' native form system:
 - Reduces visual clutter
 - Ideal for long lists
 
-#### Compact Mode
-- Condensed header design
-- Smaller fonts and spacing
-- More blocks visible at once
-- Perfect for overview scenarios
-
-#### Start Expanded
-- All blocks expanded on load
-- Useful for quick editing
-- Can be combined with accordion mode
-- Configurable per field
-
 ### Visual Customization
 
 #### Show Item IDs
@@ -144,64 +118,3 @@ The extension seamlessly integrates with Directus' native form system:
 - Works with custom sort fields
 - Maintains consistency
 
-## 📊 Batch Operations
-
-### Multi-Select (Planned)
-- Select multiple blocks at once
-- Bulk delete operations
-- Bulk duplicate functionality
-- Bulk status changes
-
-### Quick Actions (Planned)
-- Keyboard shortcuts
-- Context menus
-- Inline editing
-- Quick navigation
-
-## 🔍 Search & Filter (Planned)
-
-### Content Search
-- Search across all block fields
-- Highlight matching content
-- Filter by collection type
-- Quick jump to results
-
-### Advanced Filtering
-- Filter by status
-- Filter by date ranges
-- Filter by user
-- Custom filter conditions
-
-## 📋 Templates (Planned)
-
-### Template Creation
-- Save any block as template
-- Name and categorize templates
-- Include all field values
-- Share across projects
-
-### Template Usage
-- Quick insert from library
-- Modify after insertion
-- Combine multiple templates
-- Template management UI
-
-## 🔐 Security Features
-
-### Permission Enforcement
-- All operations respect Directus permissions
-- Server-side validation on all changes
-- No client-side permission bypassing
-- Graceful degradation for limited permissions
-
-### Data Integrity
-- Validates relationships before save
-- Prevents orphaned records
-- Maintains referential integrity
-- Handles cascade deletes properly
-
-### XSS Protection
-- No direct HTML rendering
-- Sanitized user inputs
-- Safe attribute binding
-- Content Security Policy compliant
