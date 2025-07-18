@@ -7,16 +7,21 @@ Comprehensive testing guide for the Expandable Blocks extension.
 ### Test Structure
 
 ```
-tests/
+test/
 ├── unit/                    # Unit tests
 │   ├── composables/        # Composable tests
 │   ├── utils/              # Utility tests
 │   └── components/         # Component tests
 ├── e2e/                    # End-to-end tests
-│   ├── basic.spec.ts       # Basic functionality
-│   ├── drag-drop.spec.ts  # Drag & drop tests
-│   └── permissions.spec.ts # Permission tests
-└── fixtures/               # Test data
+│   ├── specs/              # Test specifications
+│   │   ├── block-creation.spec.ts
+│   │   ├── block-editing.spec.ts
+│   │   └── drag-and-drop.spec.ts
+│   ├── fixtures/           # Test data
+│   ├── support/            # Helper functions
+│   └── global-setup.ts    # Global test setup
+├── mocks/                  # Mocked dependencies
+└── setup.ts               # Test configuration
 ```
 
 ## 📦 Unit Testing
@@ -33,7 +38,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['./tests/setup.ts']
+    setupFiles: ['./test/setup.ts']
   }
 });
 ```
@@ -149,7 +154,7 @@ describe('NestedBlocks', () => {
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: './test/e2e',
   use: {
     baseURL: 'http://localhost:8055',
     trace: 'on-first-retry',
@@ -177,7 +182,7 @@ test.describe('Expandable Blocks Basic', () => {
     await page.click('[data-test="add-block-button"]');
     await page.click('[data-test="collection-content_text"]');
     
-    const blocks = page.locator('.expandable-block');
+    const blocks = page.locator('.block-item');
     await expect(blocks).toHaveCount(1);
   });
   
@@ -200,17 +205,17 @@ test('should reorder blocks', async ({ page }) => {
   await addBlock(page, 'content_image');
   
   // Get initial order
-  const firstBlock = page.locator('.expandable-block').first();
+  const firstBlock = page.locator('.block-item').first();
   const initialText = await firstBlock.textContent();
   
   // Drag first block to second position
   await page.dragAndDrop(
-    '.expandable-block:first-child .drag-handle',
-    '.expandable-block:last-child'
+    '.block-item:first-child .drag-handle',
+    '.block-item:last-child'
   );
   
   // Verify order changed
-  const newFirstBlock = page.locator('.expandable-block').first();
+  const newFirstBlock = page.locator('.block-item').first();
   const newText = await newFirstBlock.textContent();
   
   expect(newText).not.toBe(initialText);
