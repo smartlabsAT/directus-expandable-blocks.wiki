@@ -1,146 +1,10 @@
 # Architecture Overview
 
-The Expandable Blocks extension is a Vue 3 interface component for Directus that solves the complex challenge of managing Many-to-Any (M2A) relationships with inline editing capabilities.
+The Expandable Blocks extension is a Vue 3 interface for Directus that enables inline editing of M2A (Many-to-Any) relationships while integrating seamlessly with Directus' native save system.
 
-## 🏗️ Core Architecture
+## 🎯 Core Concept
 
-### Component Structure
-
-```
-expandable-blocks/
-├── src/
-│   ├── interface.vue          # Main interface component (editable)
-│   ├── index.ts               # Interface configuration
-│   ├── interface.css          # Styles
-│   ├── directus-theme.css     # CSS variables documentation
-│   ├── components/
-│   │   └── NestedBlocks.vue   # Nested M2A display (readonly)
-│   ├── composables/
-│   │   └── useExpandableBlocks.ts  # Core business logic
-│   ├── utils/
-│   │   ├── m2a-helper.ts      # M2A data handling
-│   │   ├── helpers.ts         # Utility functions
-│   │   └── logger.ts          # Debug logging
-│   └── types/
-│       ├── index.ts           # Core type definitions
-│       └── directus.ts        # Directus-specific types
-```
-
-## 🔀 Two-Component Architecture
-
-The extension uses a **separation of concerns** approach with two distinct Vue components:
-
-### interface.vue (Main Component)
-
-**Purpose**: Full CRUD operations for M2A blocks
-
-- **Editable Interface**: Complete form editing with v-form integration
-- **User Actions**: Add, edit, delete, duplicate, reorder blocks
-- **State Management**: Handles dirty state, save/discard operations
-- **Drag & Drop**: Implements sortable functionality
-- **Permission Controls**: Respects user permissions and configuration
-- **Complex Logic**: ~1400 lines handling all interface interactions
-
-### NestedBlocks.vue (Display Component)
-
-**Purpose**: Read-only display of nested M2A relationships
-
-- **Readonly Display**: Shows nested content without editing capabilities
-- **Recursive Rendering**: Can display deeply nested M2A structures
-- **Compact UI**: Optimized for overview and navigation
-- **Simple Logic**: ~130 lines focused on display and expansion
-- **No State Conflicts**: Isolated from parent editing operations
-
-### Why This Separation?
-
-1. **Complexity Management**
-   - interface.vue handles complex editing logic
-   - NestedBlocks.vue focuses solely on display
-
-2. **Performance**
-   - Lighter component for nested views
-   - No drag&drop or editing overhead in nested display
-
-3. **Recursion Safety**
-   - NestedBlocks can safely call itself recursively
-   - Avoids state conflicts between nested levels
-
-4. **Use Case Clarity**
-
-```typescript
-// Main editing: interface.vue
-Page Content Blocks (editable)
-├── Hero Block ← Full editing capabilities
-├── Text Block ← Can add, edit, delete, reorder
-└── Gallery Block ← All CRUD operations
-
-// Nested display: NestedBlocks.vue  
-Gallery Block → Gallery Items (readonly)
-├── Image 1 ← View only, no editing
-├── Image 2 ← Shows content for context
-└── Image 3 ← Click to expand/collapse
-```
-
-## ⚡ Key Technologies
-
-- **Vue 3 Composition API**: For reactive state management
-- **TypeScript**: Type safety and better IDE support
-- **Directus Extensions SDK**: Integration with Directus
-- **VueDraggable**: Drag-and-drop functionality
-- **Vite**: Fast build tool and development server
-
-## 📘 TypeScript Architecture
-
-The extension is built with **TypeScript Strict Mode** for maximum type safety:
-
-### Type System
-
-```typescript
-// Core interfaces
-interface ExpandableBlocksOptions {
-  enableSorting?: boolean;
-  startExpanded?: boolean;
-  accordionMode?: boolean;
-  // ... all configuration options
-}
-
-interface JunctionRecord {
-  id: string | number;
-  collection: string;
-  item: string | number | ItemRecord;
-  sort?: number;
-  [foreignKey: string]: any;
-}
-
-// Directus integration types
-interface DirectusFormValues {
-  [key: string]: any;
-}
-```
-
-### IDE Integration
-
-**Vue Component Types** (`src/types/directus-components.d.ts`):
-```typescript
-declare module '@vue/runtime-core' {
-  export interface GlobalComponents {
-    VButton: DefineComponent<any, any, any>;
-    VIcon: DefineComponent<any, any, any>;
-    // ... all Directus components
-  }
-}
-```
-
-**CSS Custom Properties**:
-- Autocomplete for all Directus CSS variables
-- Hover documentation for CSS variables
-- No "unknown property" warnings
-
-## 🎯 Native Directus Integration
-
-### The Power of Native Save
-
-One of the key architectural decisions is to **work entirely within Directus' native form system**:
+Unlike traditional block editors that use custom API calls, this extension works **entirely within Directus' native form system**:
 
 ```mermaid
 graph LR
@@ -148,172 +12,111 @@ graph LR
         A1[User Edits] --> A2[Custom Save Logic]
         A2 --> A3[Custom API Calls]
         A3 --> A4[Manual State Sync]
-        A4 --> A5[Potential Conflicts]
     end
     
     subgraph "Expandable Blocks"
         B1[User Edits] --> B2[Emit to Directus]
         B2 --> B3[Native Form State]
         B3 --> B4[Standard Save Flow]
-        B4 --> B5[Automatic Sync]
     end
 ```
 
-### Benefits
+**Key Benefits:**
+- ✅ No custom API calls needed
+- ✅ Native save/discard functionality
+- ✅ Proper dirty state detection
+- ✅ Works with all Directus save options
 
-1. **No Custom API Calls**
-   - All saves go through Directus' standard form submission
-   - Respects permissions and validation automatically
+## 🏗️ Composables Architecture
 
-2. **Native Save Options**
-   - Save & Stay works perfectly
-   - Save & Add Another maintains state
-   - Save as Copy functions correctly
+The extension uses a modular composables pattern for better maintainability:
 
-3. **Global Discard**
-   - Directus' "Discard Changes" reverts all block changes
-   - No orphaned or partially saved data
-
-4. **Proper Dirty State**
-   - Save button only appears when actual changes exist
-   - Integrates with Directus' unsaved changes warnings
-
-## 🔧 Composable Architecture
-
-The core business logic is extracted into a composable:
-
-```typescript
-// useExpandableBlocks.ts
-export function useExpandableBlocks(props, emit) {
-  // State management
-  const blocks = ref<JunctionRecord[]>([]);
-  const expandedBlocks = ref<Set<string>>(new Set());
-  
-  // Core functions
-  const addBlock = async (collection: string) => { /* ... */ };
-  const updateBlock = (id: string, data: any) => { /* ... */ };
-  const deleteBlock = (id: string) => { /* ... */ };
-  
-  // Dirty state tracking
-  const isDirty = computed(() => /* ... */);
-  
-  return {
-    blocks,
-    expandedBlocks,
-    addBlock,
-    updateBlock,
-    deleteBlock,
-    isDirty
-  };
-}
+```mermaid
+graph TB
+    subgraph "Components"
+        IV[interface.vue<br/>Orchestrator]
+        BL[BlockList.vue]
+        BI[BlockItem.vue]
+        BH[BlockHeader.vue]
+    end
+    
+    subgraph "Composables"
+        UEB[useExpandableBlocks<br/>Main Logic]
+        BS[useBlockState<br/>State]
+        BA[useBlockActions<br/>CRUD]
+        M2A[useM2AData<br/>Transform]
+        BW[useBlockWatchers<br/>Reactivity]
+        UI[useUIHelpers<br/>UI Logic]
+    end
+    
+    subgraph "Directus Integration"
+        FS[Field Store]
+        RS[Relations Store]
+        PS[Permissions Store]
+    end
+    
+    IV --> UEB
+    UEB --> BS & BA & M2A & BW & UI
+    BS & BA & M2A --> FS & RS & PS
+    BL & BI & BH --> UEB
 ```
 
-This separation allows for:
-- Easier testing
-- Cleaner component code
-- Reusable logic
-- Better type inference
+### Key Composables
 
-## 🚀 Performance Optimizations
+1. **useExpandableBlocks** - Main orchestrator that combines all functionality
+2. **useBlockState** - Manages reactive state and dirty tracking
+3. **useBlockActions** - Handles CRUD operations (add, update, delete, reorder)
+4. **useM2AData** - Transforms data between storage and display formats
+5. **useBlockWatchers** - Manages reactive side effects and save detection
+6. **useUIHelpers** - Provides computed properties for UI rendering
 
-### Render Optimization
+## 💡 The M2A Challenge
 
-1. **Conditional Rendering**
-   ```vue
-   <!-- Only render expanded content when needed -->
-   <div v-if="isExpanded" class="block-content">
-     <v-form v-model="item" :fields="fields" />
-   </div>
-   ```
+Directus stores M2A relationships differently than it displays them:
 
-2. **Component Lazy Loading**
-   ```typescript
-   // Lazy load heavy components
-   const VForm = defineAsyncComponent(() => 
-     import('@directus/components').then(m => m.VForm)
-   );
-   ```
+**Storage**: `[57, 58, 59]` (junction IDs)  
+**Display**: `[{ id: 57, collection: "content_text", item: {...} }]` (full objects)
 
-3. **Computed Property Caching**
-   ```typescript
-   // Expensive computations cached
-   const sortedBlocks = computed(() => {
-     return [...items.value].sort((a, b) => 
-       (a.sort || 0) - (b.sort || 0)
-     );
-   });
-   ```
+Our solution: **Selective Emitting**
+- Clean blocks → emit ID only
+- Dirty blocks → emit full object
+- Result: Minimal payload size & accurate dirty detection
 
-### Memory Management
+## 🔄 Data Flow
 
-1. **Cleanup on Unmount**
-   ```typescript
-   onUnmounted(() => {
-     // Clear large data structures
-     blockOriginalStates.value.clear();
-     items.value = [];
-     
-     // Remove event listeners
-     unwatchItems?.();
-     unwatchValues?.();
-   });
-   ```
+```mermaid
+sequenceDiagram
+    participant User
+    participant Component
+    participant Composables
+    participant Directus
+    
+    User->>Component: Edit Block
+    Component->>Composables: Update State
+    Composables->>Composables: Track Dirty State
+    Composables->>Component: Emit Changes
+    Component->>Directus: Native Form Update
+    
+    Note over Directus: User clicks Save
+    Directus->>Directus: Process M2A Data
+    Directus->>Component: Return Saved Data
+    Component->>Composables: Detect Save
+    Composables->>Composables: Reset Dirty States
+```
 
-2. **Efficient State Storage**
-   ```typescript
-   // Store only necessary data
-   function storeOriginalState(block: JunctionRecord) {
-     const minimal = {
-       id: block.id,
-       sort: block.sort,
-       item: block.item // Only item data, not full junction
-     };
-     blockOriginalStates.value.set(block.id, minimal);
-   }
-   ```
+## 📁 Project Structure
 
-### DOM Optimization
+```
+src/
+├── interface.vue          # Main orchestrator (~124 lines)
+├── components/           # Modular UI components (7 files)
+├── composables/          # Business logic (6 composables)
+├── utils/                # Helper functions
+└── types/                # TypeScript definitions
+```
 
-1. **Virtual Scrolling Ready**
-   ```typescript
-   // Structure prepared for future virtual scrolling
-   const visibleRange = computed(() => {
-     const start = scrollTop.value / itemHeight;
-     const end = start + visibleCount;
-     return { start, end };
-   });
-   ```
-
-2. **Minimal DOM Updates**
-   ```typescript
-   // Use key for efficient updates
-   <draggable :key="item.id" />
-   
-   // Batch DOM operations
-   nextTick(() => {
-     updateAllPositions();
-   });
-   ```
-
-### Network Optimization
-
-1. **Debounced Updates**
-   ```typescript
-   const debouncedEmit = debounce(() => {
-     emit('input', prepareItemsForEmit(items.value));
-   }, 300);
-   ```
-
-2. **Minimal Payload**
-   ```typescript
-   // Only send changed blocks
-   function prepareItemsForEmit(blocks: JunctionRecord[]) {
-     return blocks.map(block => 
-       isBlockDirty(block.id) ? block : block.id
-     );
-   }
-   ```
+The refactored architecture reduced complexity from ~1400 lines in a single file to a modular structure with clear separation of concerns.
 
 ---
 
-> **Next**: Understand the [[Data Flow]] or explore [[API Integration]]
+> **Next**: Learn about the [[Data Flow]] or explore [[Development]] guide
