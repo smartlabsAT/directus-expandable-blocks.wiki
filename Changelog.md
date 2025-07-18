@@ -2,7 +2,58 @@
 
 All notable changes to the Directus Expandable Blocks extension are documented here.
 
-## [1.0.8] - 2025-07-17
+## [Unreleased]
+
+### Added
+- **Composables Architecture**: Complete refactoring to modular composables architecture
+  - `useExpandableBlocks` - Main orchestrator composable
+  - `useBlockState` - Core state management
+  - `useBlockActions` - CRUD operations and block manipulation
+  - `useBlockWatchers` - Reactive watchers and side effects
+  - `useM2AData` - M2A data transformation and handling
+  - `useUIHelpers` - UI computed properties and helpers
+- **Component Modularization**: Split interface.vue into focused components
+  - `BlockList.vue` - Main list container with drag & drop
+  - `BlockItem.vue` - Individual block rendering
+  - `BlockHeader.vue` - Block header with controls
+  - `BlockActions.vue` - Action buttons (duplicate, delete)
+  - `BlockStatus.vue` - Status indicator and changer
+  - `AddBlockButton.vue` - Add new block interface
+- **Enhanced Type System**: New type organization
+  - `composable-context.ts` - Composable context types
+  - `options.ts` - Configuration option types
+  - `props.ts` - Component prop types
+  - `relations.ts` - Relationship types
+- **Improved Utilities**
+  - `state-helpers.ts` - State management utilities
+  - `emit-helpers.ts` - Event emission helpers
+  - `logger-wrapper.ts` - Logger configuration wrapper
+  - `notifications.ts` - User feedback utilities
+  - `validation.ts` - Input validation helpers
+- **M2A Support Enhancements**: Better nested block rendering and data management
+- **Dirty State Tracking**: Enhanced dirty indicators with visual feedback
+- **Global Discard Functionality**: Reset blocks to saved state with detailed logging
+- **Test Infrastructure**: Comprehensive unit and E2E test coverage for all components and composables
+
+### Changed
+- **Architecture**: From monolithic interface.vue (~1400 lines) to modular architecture
+  - Main interface.vue reduced to ~124 lines (orchestrator only)
+  - Logic distributed across 6 focused composables
+  - UI split into 7 reusable components
+- **State Management**: Improved with dedicated composable and better TypeScript support
+- **Performance**: Better render optimization with conditional component loading
+- **Developer Experience**: 
+  - Cleaner code organization
+  - Better separation of concerns
+  - Easier testing and debugging
+  - Enhanced TypeScript support
+
+### Fixed
+- **Console Warnings**: Replaced all console.warn with proper logger utility
+- **Type Safety**: Fixed all TypeScript strict mode issues
+- **Memory Management**: Proper cleanup in composables unmount lifecycle
+
+## [1.0.8] - Unreleased
 
 ### Fixed
 - **Deep Equality Checking**: Implemented deepEqual function for proper object comparison in dirty state detection
