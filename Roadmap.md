@@ -15,24 +15,7 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - ✅ **v1.0.1** - Bug Fixes
 - ✅ **v1.0.0** - Initial Release (July 2025)
 
-### 🚧 v2.0.0 - AI-Powered Features (Q3 2025)
-
-**Status**: Active development on `feature/ai-assistant` branch
-
-#### Core AI Features
-- 🔄 **Multi-Provider Support**: OpenAI GPT, Anthropic Claude, Custom APIs
-- 🔄 **Content Generation**: Natural language prompts
-- 🔄 **Smart Improvement**: Grammar, style, clarity, SEO
-- 🔄 **Context Awareness**: Understands page structure
-- 🔄 **Field-Specific Targeting**: Generate for specific fields
-
-#### Advanced Capabilities
-- 🔄 **Multi-Field Generation**: Multiple fields at once
-- 🔄 **Content Templates**: Pre-configured prompts
-- 🔄 **Brand Voice Training**: Consistent writing style
-- 🔄 **Usage Analytics**: Track token consumption
-
-### 📋 v3.0.0 - Enhanced UI/UX (Q4 2025)
+### 📋 v2.0.0 - Enhanced UI/UX (Q3 2025)
 
 #### Features
 - 📝 **Block Templates Library**: Pre-built templates
@@ -43,7 +26,7 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - 📝 **Custom Themes**: Brand customization
 - 📝 **Import/Export**: Share blocks between projects
 
-### 🔧 v4.0.0 - Developer Experience (Q1 2026)
+### 🔧 v3.0.0 - Developer Experience (Q4 2025)
 
 #### Features
 - 📝 **CLI Tools**: Extension management utilities
@@ -53,7 +36,7 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - 📝 **Debug Mode**: Enhanced logging
 - 📝 **TypeScript Improvements**: Better inference
 
-### 🚀 v5.0.0 - Performance & Scaling (Q3 2026)
+### 🚀 v4.0.0 - Performance & Scaling (Q1 2026)
 
 #### Features
 - 📝 **Virtual Scrolling**: Handle 1000+ blocks
@@ -76,7 +59,6 @@ This page outlines the future development plans for Directus Expandable Blocks.
 
 | Feature | Status | Progress |
 |---------|--------|----------|
-| AI Integration | In Development | 85% |
 | UI/UX Enhancement | Planning | 20% |
 | Developer Tools | Research | 10% |
 | Performance | Research | 5% |
@@ -115,8 +97,3 @@ Popular requests we're considering:
 - Revision history per block
 - Collaborative editing indicators
 
-Vote on features or suggest new ones in [Discussions](https://github.com/smartlabsAT/directus-expandable-blocks/discussions)!
-
----
-
-> **Note**: This roadmap is subject to change based on community feedback and technical requirements. Last updated: July 2025
