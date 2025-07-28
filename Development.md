@@ -20,12 +20,20 @@ npm run dev
 
 ### Development Commands
 ```bash
-npm run dev          # Start development with watcher
-npm run build        # Production build
-npm run test         # Run unit tests
-npm run test:e2e     # Run E2E tests
+npm run build        # Build the extension (required for API testing)
+npm run test -- --run # Run unit tests (use --run to avoid watcher)
+npm run test:ui      # Vitest UI interface
+npm run test:coverage # With coverage reports
 npm run type-check   # TypeScript checks
+
+# Docker
+docker compose restart directus # Restart after build
 ```
+
+**Note**: 
+- For interface development, an automatic watcher rebuilds changes
+- For API testing, you MUST run `npm run build` manually
+- E2E tests have been removed from the project
 
 ## 🐛 Debugging
 
@@ -59,13 +67,23 @@ This logs:
 src/
 ├── interface.vue          # Main orchestrator
 ├── components/           # UI components
+│   ├── BlockList.vue
+│   ├── BlockItem.vue
+│   ├── ItemSelectorDrawer.vue
+│   ├── ItemSelectorTable.vue
+│   └── ...
 ├── composables/          # Business logic
 │   ├── useExpandableBlocks.ts
 │   ├── useBlockState.ts
 │   ├── useBlockActions.ts
 │   ├── useBlockWatchers.ts
 │   ├── useM2AData.ts
-│   └── useUIHelpers.ts
+│   ├── useUIHelpers.ts
+│   └── useItemSelector.ts
+├── api/                  # Backend API
+│   ├── api.ts           # Main endpoint
+│   ├── services/        # Business services
+│   └── utils/           # API helpers
 ├── utils/                # Helpers
 └── types/                # TypeScript types
 ```
@@ -82,10 +100,13 @@ describe('useBlockState', () => {
 });
 ```
 
-### E2E Tests
+### Integration Tests
 ```typescript
-test('drag and drop blocks', async ({ page }) => {
-  // Test implementation
+// Test API services
+describe('ItemLoader Service', () => {
+  it('should load items with permissions', async () => {
+    // Test implementation
+  });
 });
 ```
 
@@ -111,11 +132,22 @@ Each composable has a specific responsibility:
 - `useBlockWatchers` - Reactive effects
 - `useM2AData` - Data transformation
 - `useUIHelpers` - UI logic
+- `useItemSelector` - Item selection logic
 
 ### 3. Dirty State Tracking
 The extension tracks both:
 - Content changes (deep comparison)
 - Position changes (order tracking)
+
+### 4. Logging System
+```typescript
+// ❌ Never use console.log directly!
+console.log('Debug:', data);
+
+// ✅ Always use the logger wrapper
+import { logDebug } from '../utils/logger-wrapper';
+logDebug('Debug data', { data });
+```
 
 ## 🚀 Performance Tips
 

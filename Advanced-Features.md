@@ -118,3 +118,78 @@ The extension seamlessly integrates with Directus' native form system:
 - Works with custom sort fields
 - Maintains consistency
 
+## 🔍 Item Selector
+
+The Item Selector allows adding existing items from other collections:
+
+### Features
+- **Full-Text Search**: Search across all text fields in the target collection
+- **Field-Specific Search**: Use syntax like `title:"search term"` to search specific fields
+- **Multiple Views**:
+  - **Card View**: Visual cards with thumbnails and key information
+  - **Table View**: Data grid with sortable columns and field selection
+- **Advanced Filtering**:
+  - Filter by status
+  - Filter by collection type
+  - Remember last search query
+- **Bulk Operations**: Select and add multiple items at once
+- **Permission-Aware**: Only shows items user has permission to read
+
+### Search Syntax
+```
+// Simple search
+marketing
+
+// Field-specific search
+title:"Product Launch"
+
+// Combined search
+marketing status:published
+
+// Quoted phrases
+description:"new features"
+```
+
+### Table View Features
+- **Column Selection**: Choose which fields to display
+- **Column Sorting**: Click headers to sort by any field
+- **Sticky Headers**: Keep headers visible while scrolling
+- **Field Persistence**: Remember selected fields per collection
+- **Responsive Design**: Adapts to different screen sizes
+
+## 🎨 Drawer Customization
+
+### Adjustable Width
+- Resize drawer by dragging the edge
+- Three preset sizes: Small (600px), Medium (900px), Large (1200px)
+- Custom width persists across sessions
+- Minimum width: 600px to ensure usability
+
+### Persistent Settings
+User preferences are saved locally:
+- **Drawer Width**: Custom or preset size
+- **View Mode**: Card or Table view
+- **Selected Fields**: Table columns per collection
+- **Last Search**: Previous search query
+- **Filter States**: Active filters
+
+### Visual Enhancements
+- **Bold Search Results**: Matching text highlighted in results
+- **Sticky Elements**: Search bar and info stay visible on scroll
+- **Loading States**: Clear feedback during data fetching
+- **Empty States**: Helpful messages when no results found
+
+## 🔐 Permission Integration
+
+### Collection-Level Permissions
+- Only shows collections user can access
+- Filters out restricted items automatically
+- Respects field-level permissions in results
+- Handles permission errors gracefully
+
+### Action Permissions
+- **Create**: Only if user can create in target collection
+- **Read**: Required to see and select items
+- **Update**: Required for inline editing
+- **Delete**: Required for block deletion
+

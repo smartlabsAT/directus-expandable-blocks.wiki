@@ -124,6 +124,66 @@ const prepareItemsForEmit = () => {
 4. **Handle loading states** - Show feedback during async operations
 5. **Use native validation** - Let Directus handle field validation
 
+## 🔌 Backend API Endpoint
+
+The extension includes a backend API endpoint for advanced functionality:
+
+### Endpoint Structure
+
+```
+/expandable-blocks-api/:collection/:action
+```
+
+### Available Actions
+
+#### 1. Search Items
+```typescript
+GET /expandable-blocks-api/content_text/search?q=marketing&limit=20
+
+// Response
+{
+  items: [...],
+  totalCount: 150,
+  filteredCount: 20
+}
+```
+
+#### 2. Get Fields
+```typescript
+GET /expandable-blocks-api/content_text/fields
+
+// Response
+{
+  fields: [
+    { field: 'title', type: 'string', name: 'Title' },
+    { field: 'description', type: 'text', name: 'Description' }
+  ]
+}
+```
+
+### API Services
+
+The backend includes several services:
+
+1. **ItemLoader** - Loads items with proper relations and permissions
+2. **RelationAnalyzer** - Analyzes M2A relationships
+3. **TranslationFieldAnalyzer** - Detects translation fields
+4. **PermissionsGuard** - Enforces access control
+
+### Integration with Frontend
+
+```typescript
+// In useItemSelector composable
+const searchItems = async (query: string) => {
+  const response = await api.get(
+    `/expandable-blocks-api/${collection}/search`,
+    { params: { q: query, limit: 100 } }
+  );
+  
+  return response.data;
+};
+```
+
 ---
 
 > **Next**: Explore the [[Development]] guide

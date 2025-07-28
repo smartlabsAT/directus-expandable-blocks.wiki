@@ -4,56 +4,78 @@ All notable changes to the Directus Expandable Blocks extension are documented h
 
 ## [Unreleased]
 
+## [1.1.0] - TBD
+
 ### Added
-- **Composables Architecture**: Complete refactoring to modular composables architecture
-  - `useExpandableBlocks` - Main orchestrator composable
-  - `useBlockState` - Core state management
-  - `useBlockActions` - CRUD operations and block manipulation
-  - `useBlockWatchers` - Reactive watchers and side effects
-  - `useM2AData` - M2A data transformation and handling
-  - `useUIHelpers` - UI computed properties and helpers
-- **Component Modularization**: Split interface.vue into focused components
-  - `BlockList.vue` - Main list container with drag & drop
-  - `BlockItem.vue` - Individual block rendering
-  - `BlockHeader.vue` - Block header with controls
-  - `BlockActions.vue` - Action buttons (duplicate, delete)
-  - `BlockStatus.vue` - Status indicator and changer
-  - `AddBlockButton.vue` - Add new block interface
-- **Enhanced Type System**: New type organization
-  - `composable-context.ts` - Composable context types
-  - `options.ts` - Configuration option types
-  - `props.ts` - Component prop types
-  - `relations.ts` - Relationship types
-- **Improved Utilities**
-  - `state-helpers.ts` - State management utilities
-  - `emit-helpers.ts` - Event emission helpers
-  - `logger-wrapper.ts` - Logger configuration wrapper
-  - `notifications.ts` - User feedback utilities
-  - `validation.ts` - Input validation helpers
-- **M2A Support Enhancements**: Better nested block rendering and data management
-- **Dirty State Tracking**: Enhanced dirty indicators with visual feedback
-- **Global Discard Functionality**: Reset blocks to saved state with detailed logging
-- **Test Infrastructure**: Comprehensive unit and E2E test coverage for all components and composables
+- **Bundle Extension Architecture**: Converted to bundle extension with interface and API endpoint
+- **Add Existing Items**: Select and link existing items from other collections
+  - Advanced search with field-specific queries and tag-based filtering
+  - Configurable field display in item selector
+  - Pagination and bulk selection support
+  - Inline item editing without leaving the interface
+- **Translation Support**: Full support for Directus translation fields
+  - Language selector in item selector
+  - Translation field indicators
+  - Proper loading and display of translated values
+- **Role-Based Permissions**: Granular permission control based on user roles
+  - Configure create, read, update, delete permissions per role
+  - Respect Directus collection permissions
+  - Visual indicators for read-only blocks
+- **Usage Tracking**: See where items are used across collections
+  - Usage warnings with intelligent filtering
+  - Breadcrumbs and deeplinks to usage locations
+- **Enhanced Search**: Advanced search capabilities
+  - Field-specific search with AND/OR operators
+  - Tag-based search interface with drag & drop
+  - Search result count display
+  - Remember last search functionality
+- **Improved UI/UX**:
+  - Adjustable drawer width with persistent settings
+  - Table view in item selector with sticky headers
+  - Items per page selector with persistent preferences
+  - Server-side sorting with persistent settings
+  - Hide empty fields option
+  - Redesigned settings menu with two-column layout
+  - Visual NEW indicator for unsaved blocks
+- **API Endpoints**: New backend API for enhanced functionality
+  - `/expandable-blocks-api/:collection/search` - Search items with relations
+  - `/expandable-blocks-api/:collection/items` - Get items with full relation data
+  - Efficient data loading with caching
+  - Permission-based filtering
 
 ### Changed
-- **Architecture**: From monolithic interface.vue (~1400 lines) to modular architecture
-  - Main interface.vue reduced to ~124 lines (orchestrator only)
-  - Logic distributed across 6 focused composables
-  - UI split into 7 reusable components
-- **State Management**: Improved with dedicated composable and better TypeScript support
-- **Performance**: Better render optimization with conditional component loading
-- **Developer Experience**: 
-  - Cleaner code organization
-  - Better separation of concerns
-  - Easier testing and debugging
-  - Enhanced TypeScript support
+- **Architecture**: Complete refactor to modular component structure
+  - Split interface.vue into reusable Vue components
+  - Extracted composables for better code organization
+  - Centralized state management
+  - Improved TypeScript types organization
+- **Development**: Enhanced development workflow
+  - Use pnpm for package management
+  - Automatic rebuild watcher for development
+  - Comprehensive unit test coverage
+  - Improved logging system (never use console.log directly)
+- **Build System**: Updated to bundle extension type
+  - Interface and API endpoint in single package
+  - Shared code between frontend and backend
+  - Optimized build output
 
 ### Fixed
-- **Console Warnings**: Replaced all console.warn with proper logger utility
-- **Type Safety**: Fixed all TypeScript strict mode issues
-- **Memory Management**: Proper cleanup in composables unmount lifecycle
+- **TypeScript Errors**: Resolved all TypeScript type errors across the codebase
+- **Save Flow**: Improved save flow and unsaved changes handling
+- **Permission Checks**: Proper permission validation for all operations
+- **Translation Fields**: Correctly handle translation field metadata
+- **Search Performance**: Resolved search input lag in item selector
+- **Memory Leaks**: Fixed potential memory leaks in watchers
 
-## [1.0.8] - Unreleased
+### Technical Improvements
+- Migrated to @directus/types for better type safety
+- Added comprehensive logging system with scoped loggers
+- Improved error handling and user feedback
+- Enhanced performance with singleton cache
+- Better code reuse with extracted helper functions
+- Comprehensive documentation in GitHub Wiki
+
+## [1.0.8] - 2025-07-17
 
 ### Fixed
 - **Deep Equality Checking**: Implemented deepEqual function for proper object comparison in dirty state detection
@@ -63,10 +85,17 @@ All notable changes to the Directus Expandable Blocks extension are documented h
 - **Deleted Blocks Position**: Removed deleted blocks from originalItemOrder to prevent false position change detections
 - **TypeError Prevention**: Added type check before using 'in' operator in extractItemTitle helper
 - **Internal Update Handling**: Added isInternalUpdate flag to all functions that emit changes to prevent watch conflicts
+- **Paste Raw Value**: Fixed UI not updating immediately when using Directus' "paste raw value" functionality
+  - Improved detection of paste events to handle all three data types (IDs only, objects with ID, objects without ID)
+  - Correctly process mixed data arrays containing both IDs and full objects
+  - Properly mark pasted blocks as dirty/new to ensure correct save behavior
+  - Preserve original states for existing blocks during paste operations
 
 ### Added
 - **Visual NEW Indicator**: New unsaved blocks now display a green pulsing dot instead of the blue dirty indicator
 - **Disabled State for Discard**: "Discard Changes" option now appears disabled when no changes are present
+- **processPasteData Function**: New dedicated handler for paste operations with support for all data types
+- **Enhanced Logging**: Added detailed paste event logging with 📋 emoji for better debugging
 
 ### Changed
 - **Add Block Button Style**: Updated button design to match Directus M2A interface style

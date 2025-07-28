@@ -45,6 +45,9 @@ This guide covers all configuration options for the Expandable Blocks interface.
 |--------|------|---------|-------------|
 | **Show Fields Filter** | Array | `null` | Specify which fields to display in inline editor |
 | **Allowed Collections** | Array | `[]` | Which collections can be used as blocks |
+| **Enable Add Existing** | Boolean | `true` | Show "Add Existing" button to select from other collections |
+| **Show Search** | Boolean | `true` | Display search functionality in item selector |
+| **Default View Mode** | String | `'card'` | Default view in item selector ('card' or 'table') |
 
 ## 🎯 Status Management
 
@@ -87,6 +90,62 @@ The interface automatically adapts to screen size:
 - **Desktop**: Full features, side-by-side layout
 - **Tablet**: Stacked layout, touch-optimized
 - **Mobile**: Compact mode, simplified controls
+
+## 🔍 Item Selector Configuration
+
+### Search Options
+
+Configure search behavior for the item selector:
+
+```javascript
+{
+  "enableAddExisting": true,    // Show "Add Existing" button
+  "showSearch": true,           // Enable search functionality
+  "searchFields": ["title", "name", "description"], // Fields to search
+  "defaultViewMode": "card"     // Default view: 'card' or 'table'
+}
+```
+
+### Table View Settings
+
+When using table view, users can:
+- Select which fields to display
+- Sort by any column
+- Resize the drawer width
+- Settings persist per collection
+
+### Persistent User Preferences
+
+The following settings are saved in browser local storage:
+- **Drawer width** (custom or preset)
+- **View mode** (card/table)
+- **Selected table fields** per collection
+- **Last search query**
+- **Active filters**
+
+## 🚀 Performance Tuning
+
+### Large Collections
+
+For collections with many items:
+- Enable pagination in item selector
+- Use table view for faster scanning
+- Leverage field-specific search
+- Consider setting reasonable limits
+
+### API Configuration
+
+The extension includes an API endpoint that can be configured:
+
+```javascript
+// API endpoint available at:
+// /expandable-blocks-api/:collection/:action
+
+// Supported actions:
+// - search: Full-text search with permissions
+// - items: Get items with relations
+// - fields: Get available fields for table view
+```
 
 ---
 

@@ -11,18 +11,13 @@ test/
 ├── unit/                    # Unit tests
 │   ├── composables/        # Composable tests
 │   ├── utils/              # Utility tests
-│   └── components/         # Component tests
-├── e2e/                    # End-to-end tests
-│   ├── specs/              # Test specifications
-│   │   ├── block-creation.spec.ts
-│   │   ├── block-editing.spec.ts
-│   │   └── drag-and-drop.spec.ts
-│   ├── fixtures/           # Test data
-│   ├── support/            # Helper functions
-│   └── global-setup.ts    # Global test setup
+│   ├── components/         # Component tests
+│   └── api/                # API service tests
 ├── mocks/                  # Mocked dependencies
 └── setup.ts               # Test configuration
 ```
+
+**Note**: E2E tests have been removed from the project. Focus is on comprehensive unit testing.
 
 ## 📦 Unit Testing
 
@@ -145,96 +140,101 @@ describe('NestedBlocks', () => {
 });
 ```
 
-## 🌐 E2E Testing
+## 🧪 New Component Tests
 
-### Playwright Setup
-
-```typescript
-// playwright.config.ts
-import { defineConfig } from '@playwright/test';
-
-export default defineConfig({
-  testDir: './test/e2e',
-  use: {
-    baseURL: '' +
-     'http://localhost:8055',
-    trace: 'on-first-retry',
-  },
-  projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-  ],
-});
-```
-
-### Basic Functionality Tests
+### Testing Item Selector
 
 ```typescript
-// basic.spec.ts
-import { test, expect } from '@playwright/test';
+// ItemSelectorDrawer.test.ts
+import { mount } from '@vue/test-utils';
+import ItemSelectorDrawer from '@/components/ItemSelectorDrawer.vue';
 
-test.describe('Expandable Blocks Basic', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/admin/content/pages/1');
-    await page.waitForSelector('.expandable-blocks');
-  });
-  
-  test('should add new block', async ({ page }) => {
-    await page.click('[data-test="add-block-button"]');
-    await page.click('[data-test="collection-content_text"]');
+describe('ItemSelectorDrawer', () => {
+  it('should search items correctly', async () => {
+    const wrapper = mount(ItemSelectorDrawer, {
+      props: {
+        modelValue: true,
+        collection: 'content_text',
+        allowedCollections: ['content_text', 'content_image']
+      }
+    });
     
-    const blocks = page.locator('.block-item');
-    await expect(blocks).toHaveCount(1);
-  });
-  
-  test('should edit block content', async ({ page }) => {
-    await page.click('.expand-button');
-    await page.fill('input[name="title"]', 'New Title');
+    await wrapper.find('input[type="search"]').setValue('test');
+    await wrapper.vm.$nextTick();
     
-    await expect(page.locator('.save-button')).toBeEnabled();
+    expect(wrapper.emitted('search')).toBeTruthy();
+  });
+  
+  it('should toggle between views', async () => {
+    const wrapper = mount(ItemSelectorDrawer, {
+      props: { /* ... */ }
+    });
+    
+    await wrapper.find('[data-test="view-table"]').trigger('click');
+    
+    expect(wrapper.vm.viewMode).toBe('table');
+    expect(localStorage.getItem('itemSelectorSettings')).toContain('table');
   });
 });
 ```
 
-### Drag & Drop Tests
+### Testing Search Functionality
 
 ```typescript
-// drag-drop.spec.ts
-test('should reorder blocks', async ({ page }) => {
-  // Add multiple blocks
-  await addBlock(page, 'content_text');
-  await addBlock(page, 'content_image');
+// SearchTagInput.test.ts
+describe('SearchTagInput', () => {
+  it('should parse field-specific searches', () => {
+    const wrapper = mount(SearchTagInput, {
+      props: {
+        modelValue: 'title:"Product Launch" status:published'
+      }
+    });
+    
+    expect(wrapper.vm.filters).toEqual([
+      { field: 'title', value: 'Product Launch', operator: 'equals' },
+      { field: 'status', value: 'published', operator: 'equals' }
+    ]);
+  });
   
-  // Get initial order
-  const firstBlock = page.locator('.block-item').first();
-  const initialText = await firstBlock.textContent();
-  
-  // Drag first block to second position
-  await page.dragAndDrop(
-    '.block-item:first-child .drag-handle',
-    '.block-item:last-child'
-  );
-  
-  // Verify order changed
-  const newFirstBlock = page.locator('.block-item').first();
-  const newText = await newFirstBlock.textContent();
-  
-  expect(newText).not.toBe(initialText);
+  it('should emit filter changes', async () => {
+    const wrapper = mount(SearchTagInput);
+    
+    await wrapper.vm.addFilter('description', 'test');
+    
+    expect(wrapper.emitted('update:modelValue')[0]).toEqual(['description:"test"']);
+  });
 });
 ```
 
-### Permission Tests
+### Testing API Services
 
 ```typescript
-// permissions.spec.ts
-test('should respect delete permissions', async ({ page }) => {
-  // Login as limited user
-  await loginAs(page, 'editor');
+// ItemLoader.test.ts
+import { ItemLoader } from '@/api/services/ItemLoader';
+
+describe('ItemLoader', () => {
+  it('should load items with relations', async () => {
+    const mockDatabase = createMockDatabase();
+    const mockSchema = createMockSchema();
+    
+    const loader = new ItemLoader(mockDatabase, mockSchema);
+    const result = await loader.loadItems('content_text', {
+      limit: 10,
+      search: 'test'
+    });
+    
+    expect(result.items).toHaveLength(10);
+    expect(result.items[0]).toHaveProperty('title');
+  });
   
-  await page.goto('/admin/content/pages/1');
-  
-  // Delete button should be hidden
-  await expect(page.locator('.delete-button')).toBeHidden();
+  it('should respect permissions', async () => {
+    const loader = new ItemLoader(mockDatabase, mockSchema);
+    loader.setAccountability({ role: 'editor' });
+    
+    const result = await loader.loadItems('restricted_content');
+    
+    expect(result.items).toHaveLength(0);
+  });
 });
 ```
 
@@ -293,34 +293,38 @@ describe('Performance', () => {
 
 ## 🔍 Debugging Tests
 
-### Visual Debugging
+### Using Vitest UI
+
+```bash
+# Run tests with UI interface
+npm run test:ui
+
+# Debug specific test
+npm run test -- ItemSelectorDrawer.test.ts
+```
+
+### Console Logging in Tests
 
 ```typescript
-// Use Playwright's UI mode
-npm run test:e2e:ui
+// Use the logger wrapper in tests
+import { logDebug } from '@/utils/logger-wrapper';
 
-// Take screenshots on failure
-test.afterEach(async ({ page }, testInfo) => {
-  if (testInfo.status !== 'passed') {
-    await page.screenshot({ 
-      path: `screenshots/${testInfo.title}.png` 
-    });
-  }
+describe('Component', () => {
+  it('should work', () => {
+    logDebug('Test data', { items });
+    // Test logic
+  });
 });
 ```
 
-### Console Logging
+### Mock Debugging
 
 ```typescript
-// Capture console logs
-page.on('console', msg => {
-  console.log(`Browser: ${msg.text()}`);
-});
-
-// Check for errors
-page.on('pageerror', error => {
-  expect(error).toBeNull();
-});
+// Inspect mock calls
+const mockFn = vi.fn();
+// After test execution
+console.log('Mock calls:', mockFn.mock.calls);
+console.log('Mock results:', mockFn.mock.results);
 ```
 
 ## 📊 Coverage Goals

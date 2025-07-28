@@ -11,6 +11,10 @@ A Vue 3 interface for Directus that enables inline editing of M2A (Many-to-Any) 
 - ✅ **Native Save & Stay** - Works with all save options
 - ✅ **Proper Dirty State** - Accurate change tracking
 - ✅ **Modular Architecture** - Clean composables pattern
+- ✅ **Item Selector** - Add existing items from other collections
+- ✅ **Table View** - Alternative view with sortable columns
+- ✅ **Advanced Search** - Full-text search with field-specific filtering
+- ✅ **Persistent Settings** - Remember user preferences
 
 ## 📚 Documentation
 

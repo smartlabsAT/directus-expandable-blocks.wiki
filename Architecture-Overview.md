@@ -38,6 +38,9 @@ graph TB
         BL[BlockList.vue]
         BI[BlockItem.vue]
         BH[BlockHeader.vue]
+        ISD[ItemSelectorDrawer.vue]
+        IST[ItemSelectorTable.vue]
+        STI[SearchTagInput.vue]
     end
     
     subgraph "Composables"
@@ -47,6 +50,7 @@ graph TB
         M2A[useM2AData<br/>Transform]
         BW[useBlockWatchers<br/>Reactivity]
         UI[useUIHelpers<br/>UI Logic]
+        IS[useItemSelector<br/>Item Selection]
     end
     
     subgraph "Directus Integration"
@@ -56,9 +60,10 @@ graph TB
     end
     
     IV --> UEB
-    UEB --> BS & BA & M2A & BW & UI
+    UEB --> BS & BA & M2A & BW & UI & IS
     BS & BA & M2A --> FS & RS & PS
     BL & BI & BH --> UEB
+    ISD & IST & STI --> IS
 ```
 
 ### Key Composables
@@ -69,6 +74,7 @@ graph TB
 4. **useM2AData** - Transforms data between storage and display formats
 5. **useBlockWatchers** - Manages reactive side effects and save detection
 6. **useUIHelpers** - Provides computed properties for UI rendering
+7. **useItemSelector** - Handles selection of existing items from collections
 
 ## 💡 The M2A Challenge
 
@@ -109,13 +115,28 @@ sequenceDiagram
 ```
 src/
 ├── interface.vue          # Main orchestrator (~124 lines)
-├── components/           # Modular UI components (7 files)
-├── composables/          # Business logic (6 composables)
+├── components/           # Modular UI components (14+ files)
+│   ├── BlockList.vue
+│   ├── BlockItem.vue
+│   ├── ItemSelectorDrawer.vue
+│   ├── ItemSelectorTable.vue
+│   └── ...
+├── composables/          # Business logic (7 composables)
+├── api/                  # Backend API endpoint
+│   ├── api.ts           # Main endpoint
+│   ├── services/        # Business logic services
+│   └── utils/           # API utilities
 ├── utils/                # Helper functions
 └── types/                # TypeScript definitions
 ```
 
-The refactored architecture reduced complexity from ~1400 lines in a single file to a modular structure with clear separation of concerns.
+The refactored architecture reduced complexity from ~1400 lines in a single file to a modular structure with clear separation of concerns. Recent additions include:
+
+- **Item Selector System**: Add existing items from other collections
+- **Table View**: Alternative view with sortable columns and field selection
+- **Advanced Search**: Full-text search with field-specific filtering (e.g., `title:"search term"`)
+- **Persistent Settings**: User preferences for drawer width, view mode, and selected fields
+- **API Endpoint**: Backend service for fetching items with relations
 
 ---
 

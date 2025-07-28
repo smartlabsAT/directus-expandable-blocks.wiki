@@ -12,7 +12,14 @@ src/types/
 ├── directus.ts          # Directus-specific types
 ├── options.ts           # Configuration options
 ├── props.ts             # Component props
-└── relations.ts         # Relationship types
+├── relations.ts         # Relationship types
+├── translations.ts      # Translation-related types
+└── item-selector.ts     # Item selector specific types
+
+src/api/types/
+├── index.ts                        # API type exports
+├── RelationAnalyzerTypes.ts       # Relation analysis types
+└── TranslationFieldAnalyzerTypes.ts # Translation field types
 ```
 
 ## 🔑 Key Interfaces
@@ -50,6 +57,9 @@ interface ExpandableBlocksOptions {
   debugMode?: boolean;
   maxBlocks?: number;
   allowedCollections?: string[];
+  enableAddExisting?: boolean;
+  showSearch?: boolean;
+  defaultViewMode?: 'card' | 'table';
   // ... and more
 }
 ```
@@ -67,6 +77,47 @@ interface ExpandableBlocksOptions {
 - **Data Structures**: `src/types/data.ts`
 - **Directus Integration**: `src/types/directus.ts`
 - **Composable Contexts**: `src/types/composable-context.ts`
+- **Item Selector**: `src/types/item-selector.ts`
+- **API Types**: `src/api/types/`
+
+### New Types Added
+
+#### Item Selector Types
+```typescript
+interface ItemSelectorDrawerProps {
+  modelValue: boolean;
+  collection: string;
+  allowedCollections: string[];
+  currentItems: any[];
+  primaryKey: string;
+  junctionField: string;
+  sortField?: string;
+  permissions: DirectusPermissions;
+  relation: Partial<DirectusRelation>;
+}
+
+interface ItemSelectorSettings {
+  drawerWidth: number;
+  viewMode: 'card' | 'table';
+  selectedFields: Record<string, string[]>;
+  lastSearch: string;
+}
+```
+
+#### Search Types
+```typescript
+interface SearchFilter {
+  field: string;
+  value: string;
+  operator: 'equals' | 'contains';
+}
+
+interface SearchResult {
+  items: any[];
+  totalCount: number;
+  filteredCount: number;
+}
+```
 
 For detailed type definitions, refer directly to the source files in the codebase.
 
