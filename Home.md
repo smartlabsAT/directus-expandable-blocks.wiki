@@ -4,7 +4,7 @@ Welcome to the **Directus Expandable Blocks** documentation! A powerful M2A inte
 
 ## 🎯 What is Expandable Blocks?
 
-A Vue 3 interface for Directus that enables inline editing of M2A (Many-to-Any) relationships without custom API calls. Works seamlessly with Directus' native save system.
+A Vue 3 bundle extension for Directus that combines an interface and API endpoint to enable inline editing of M2A (Many-to-Any) relationships without custom API calls. Works seamlessly with Directus' native save system.
 
 ### Key Benefits
 - ✅ **No custom API calls** - Uses Directus' built-in functionality

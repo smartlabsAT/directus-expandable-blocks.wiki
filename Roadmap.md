@@ -31,7 +31,7 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - ✅ **Persistent Settings**: User preferences
 - ✅ **API Endpoints**: Backend services for search
 
-### 🚀 v1.2.0 - Performance & Polish (Q4 2025)
+### 🚀 v1.2.0 - Performance & Polish (Q4 2024)
 
 #### Planned Features
 - 📝 **Virtual Scrolling**: Handle 1000+ blocks efficiently
@@ -41,7 +41,7 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - 📝 **Search Performance**: Optimized for large datasets
 - 📝 **Cache Layer**: Smart content caching
 
-### 🤖 v2.0.0 - AI-Powered Features (Q1 2026)
+### 🤖 v2.0.0 - AI-Powered Features (Q1 2025)
 
 #### Planned Features
 - 📝 **AI Content Generation**: Generate block content

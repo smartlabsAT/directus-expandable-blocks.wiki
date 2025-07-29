@@ -35,11 +35,11 @@ npx directus start
    # Navigate to your Directus project
    cd /path/to/directus-project
    
-   # Create interfaces directory if it doesn't exist
-   mkdir -p extensions/interfaces
+   # Create bundles directory if it doesn't exist
+   mkdir -p extensions/bundles
    
    # Extract the downloaded file
-   unzip directus-extension-expandable-blocks.zip -d extensions/interfaces/
+   unzip directus-extension-expandable-blocks.zip -d extensions/bundles/
    ```
 
 3. **Restart Directus**
@@ -88,9 +88,9 @@ FROM directus/directus:latest
 RUN npm install -g directus-extension-expandable-blocks
 
 # Copy to extensions directory
-RUN mkdir -p /directus/extensions/interfaces && \
+RUN mkdir -p /directus/extensions/bundles && \
     cp -r /usr/local/lib/node_modules/directus-extension-expandable-blocks \
-    /directus/extensions/interfaces/
+    /directus/extensions/bundles/
 ```
 
 ### Development Installation

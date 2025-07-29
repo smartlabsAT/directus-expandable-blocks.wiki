@@ -1,6 +1,6 @@
 # Architecture Overview
 
-The Expandable Blocks extension is a Vue 3 interface for Directus that enables inline editing of M2A (Many-to-Any) relationships while integrating seamlessly with Directus' native save system.
+The Expandable Blocks extension is a Vue 3 bundle extension for Directus that combines an interface and API endpoint. It enables inline editing of M2A (Many-to-Any) relationships while integrating seamlessly with Directus' native save system.
 
 ## 🎯 Core Concept
 
