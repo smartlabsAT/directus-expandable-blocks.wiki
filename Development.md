@@ -280,10 +280,26 @@ import { logDebug, logError, logWarn } from '../utils/logger-wrapper';
 logDebug('Debug data', { data });
 ```
 
+### Logging Behavior
+
+- **Development Mode**: Logging is **automatically enabled**
+- **Production Mode**: Logging is **disabled by default**
+- **Manual Control in Production**:
+  ```javascript
+  // Enable logging in browser console
+  logger.enable();  // or localStorage.setItem('EXPANDABLE_BLOCKS_DEBUG', 'true')
+  
+  // Disable logging
+  logger.disable();
+  
+  // Check status
+  logger.isEnabled();
+  ```
+
 ### Logger Functions
 
 - `logDebug()` - Debug information
-- `logError()` - Errors with stack traces
+- `logError()` - Errors with stack traces (always in development)
 - `logWarn()` - Warnings
 - `logAction()` - User actions
 - `logStateChange()` - State changes
