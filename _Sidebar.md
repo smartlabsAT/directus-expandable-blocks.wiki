@@ -5,25 +5,17 @@
 - [[Installation]]
 - [[Configuration]]
 
-## 📖 Core Documentation
+## 📖 Technical Documentation
 - [[Architecture Overview|Architecture-Overview]]
-- [[Data Flow|Data-Flow]]
-- [[API Integration|API-Integration]]
+- [[Security]]
 
 ## 🛠️ Development
 - [[Development]]
-- [[Type Definitions|Type-Definitions]]
 - [[Contributing]]
-
-## 🎨 Additional Topics
-- [[UI/UX Design|UI-UX-Design]]
-- [[Security]]
-- [[Advanced Features|Advanced-Features]]
 
 ## 📋 Project Info
 - [[Roadmap]]
 - [[Changelog]]
-- [[Migration Guide|Migration-Guide]]
 
 ## 🔗 Quick Links
 - [GitHub Repository](https://github.com/smartlabsAT/directus-expandable-blocks)

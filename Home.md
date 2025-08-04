@@ -7,36 +7,31 @@ Welcome to the **Directus Expandable Blocks** documentation! A powerful M2A inte
 A Vue 3 bundle extension for Directus that combines an interface and API endpoint to enable inline editing of M2A (Many-to-Any) relationships without custom API calls. Works seamlessly with Directus' native save system.
 
 ### Key Benefits
-- ✅ **No custom API calls** - Uses Directus' built-in functionality
 - ✅ **Native Save & Stay** - Works with all save options
 - ✅ **Proper Dirty State** - Accurate change tracking
 - ✅ **Modular Architecture** - Clean composables pattern
 - ✅ **Item Selector** - Add existing items from other collections
-- ✅ **Table View** - Alternative view with sortable columns
+- ✅ **Table View** - Alternative view with sortable and resizeable columns
 - ✅ **Advanced Search** - Full-text search with field-specific filtering
 - ✅ **Persistent Settings** - Remember user preferences
 
 ## 📚 Documentation
 
 ### Getting Started
-- [[Installation]] - Setup guide
-- [[Configuration]] - Options and settings
+- **[[Installation]]** - Install the extension and migrate from standard M2A
+- **[[Configuration]]** - Set up M2A fields and configure all interface options
 
-### Technical Docs
-- [[Architecture Overview]] - Core concepts and design
-- [[Data Flow]] - State management explained
-- [[API Integration]] - Directus store integration
+### Technical Documentation
+- **[[Architecture Overview|Architecture-Overview]]** - Core concepts, data flow, and API integration
+- **[[Security]]** - Security considerations and XSS prevention
 
 ### Development
-- [[Development]] - Setup and debugging
-- [[Contributing]] - How to contribute
+- **[[Development]]** - Development setup, testing, logging, and TypeScript types
+- **[[Contributing]]** - How to contribute to the project
 
-### Additional Resources
-- [[UI-UX-Design]] - Interface design
-- [[Security]] - Security considerations
-- [[Type-Definitions]] - TypeScript types
-- [[Roadmap]] - Future plans
-- [[Changelog]] - Version history
+### Project Information
+- **[[Roadmap]]** - Future plans and upcoming features
+- **[[Changelog]]** - Version history and release notes
 
 ## 🚀 Quick Links
 

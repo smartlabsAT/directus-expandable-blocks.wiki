@@ -27,8 +27,16 @@ interface SecurityOptions {
 
 ## 🚫 XSS Prevention
 
-- **No v-html**: Never render raw HTML
-- **Text interpolation only**: `{{ userInput }}` is auto-escaped
+### Native DOM Sanitization (v1.1.0)
+- **Custom sanitization**: Implemented native DOM-based HTML sanitization
+- **No external dependencies**: Uses browser's built-in DOM API for security
+- **Removed dangerous elements**: Strips `<script>`, `<link>`, `<meta>`, `<style>` tags
+- **Event handler removal**: Removes all `on*` attributes and `javascript:` URLs
+- **Safe WYSIWYG rendering**: Secure display of rich text content
+
+### Core Security Measures
+- **No v-html without sanitization**: Raw HTML is always sanitized before rendering
+- **Text interpolation**: `{{ userInput }}` is auto-escaped by Vue
 - **No eval()**: No dynamic code execution
 - **CSP compliant**: Follows Content Security Policy
 
@@ -57,4 +65,11 @@ Email: security@smartlabs.at with:
 
 ---
 
-> **Next**: Check the [[Development]] guide or [[Contributing]] guidelines
+## 📚 Related Documentation
+
+- **[[Configuration]]** - Configure permissions and security settings
+- **[[Architecture Overview|Architecture-Overview]]** - Understand the security architecture
+- **[[Development]]** - Security best practices for developers
+- **[[Installation]]** - Secure installation methods
+
+> **Back to**: [[Home]]

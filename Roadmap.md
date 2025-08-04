@@ -6,11 +6,17 @@ This page outlines the future development plans for Directus Expandable Blocks.
 
 ### Released Versions
 
-- ✅ **v1.0.8** - Architectural Refactoring & Item Selector (July 2025)
-  - Complete composables architecture
-  - Add existing items feature
-  - Table view with sortable columns
-  - Advanced search functionality
+- ✅ **v1.1.0** - Advanced item selector & Translation support
+  - Complete API test coverage
+  - Bundle extension architecture
+  - Advanced item selector with search
+  - Translation support
+  - Persistent user settings
+  - 100% test pass rate (533 tests)
+  - Improved deletion with relation checking
+  - Usage Warnings: Show where items are used before deletion
+  - Permissions: Handle permissions per block type and Actions
+- ✅ **v1.0.8** - Architectural Refactoring & Item Selector
 - ✅ **v1.0.7** - Collection Detection & UI Improvements
 - ✅ **v1.0.6** - Preview Property Fix
 - ✅ **v1.0.5** - Icon Update
@@ -18,22 +24,13 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - ✅ **v1.0.3** - Save & Sort Fixes
 - ✅ **v1.0.2** - PostgreSQL Fixes
 - ✅ **v1.0.1** - Bug Fixes
-- ✅ **v1.0.0** - Initial Release (July 2025)
+- ✅ **v1.0.0** - Initial Release
 
-### 🏗️ v1.1.0 - Bundle Extension Architecture (In Development)
 
-#### Features
-- ✅ **Bundle Extension**: Combined interface + API endpoint
-- ✅ **Item Selector**: Add existing items from collections
-- ✅ **Advanced Search**: Field-specific search queries
-- ✅ **Table View**: Alternative data grid view
-- ✅ **Translation Support**: Multi-language fields
-- ✅ **Persistent Settings**: User preferences
-- ✅ **API Endpoints**: Backend services for search
-
-### 🚀 v1.2.0 - Performance & Polish (Q4 2024)
-
+### 🚀 v1.2.0 - Performance & Polish (Q3 2025)
 #### Planned Features
+- 📝 **Bulk Removal**: Remove deleted references in bulk
+- 📝 **Bulk Update**: Update multiple blocks at once
 - 📝 **Virtual Scrolling**: Handle 1000+ blocks efficiently
 - 📝 **Lazy Loading**: On-demand content loading
 - 📝 **Batch Operations**: Bulk actions on multiple blocks
@@ -41,7 +38,7 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - 📝 **Search Performance**: Optimized for large datasets
 - 📝 **Cache Layer**: Smart content caching
 
-### 🤖 v2.0.0 - AI-Powered Features (Q1 2025)
+### 🤖 v2.0.0 - AI-Powered Features (Q4 2025)
 
 #### Planned Features
 - 📝 **AI Content Generation**: Generate block content
@@ -62,15 +59,7 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - 📝 **Import/Export**: Share blocks between projects
 - 📝 **Block Previews**: Preview in collapsed state
 
-### 🔧 v4.0.0 - Developer Experience (Q3 2026)
 
-#### Planned Features
-- 📝 **CLI Tools**: Extension management utilities
-- 📝 **Block Generator**: Scaffold new blocks
-- 📝 **Developer API**: Programmatic access
-- 📝 **Migration Tools**: Version upgrades
-- 📝 **TypeScript SDK**: Fully typed client
-- 📝 **Plugin System**: Extend functionality
 
 ## 🔧 Ongoing Maintenance
 
@@ -81,15 +70,6 @@ This page outlines the future development plans for Directus Expandable Blocks.
 - 🔄 **Performance**: Continuous optimization
 - 🔄 **Dependencies**: Keep current
 
-## 📈 Progress Tracking
-
-| Feature | Status | Progress |
-|---------|--------|----------|
-| Bundle Architecture | Released | 100% |
-| Performance Optimization | Planning | 20% |
-| AI Features | Research | 10% |
-| UI/UX Enhancement | Research | 5% |
-| Developer Tools | Research | 5% |
 
 ## 🎯 How to Get Involved
 
@@ -119,6 +99,10 @@ This page outlines the future development plans for Directus Expandable Blocks.
 
 Popular requests we're considering:
 - ✅ ~~Block search and filtering~~ (Implemented in v1.0.8)
+- ✅ ~~XSS prevention~~ (Implemented in v1.1.0)
+- ✅ ~~Complete test coverage~~ (Achieved in v1.1.0)
+- ✅ ~~Enhanced delete functionality~~ (Implemented in v1.1.0)
+- 🚧 Caching layer for performance (Planned for v1.2.0)
 - Conditional blocks (show/hide based on rules)
 - Block previews in collapsed state
 - Keyboard shortcuts for power users
@@ -127,5 +111,4 @@ Popular requests we're considering:
 - Real-time collaboration
 - Block versioning
 - Custom block types via plugins
-- Advanced permissions per block type
-
+- ✅Advanced permissions per block type

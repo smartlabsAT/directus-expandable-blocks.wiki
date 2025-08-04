@@ -130,11 +130,9 @@ For development or customization:
    - Navigate to Settings → Extensions
    - Look for "Expandable Blocks" in the Interfaces section
 
-2. **Create a Test Field**
-   - Go to Settings → Data Model
-   - Select any collection
-   - Create a new M2A field
-   - The "Expandable Blocks" interface should appear in the interface dropdown
+2. **Next Steps**
+   - Ready to configure? See the [[Configuration]] guide for setting up your first M2A field
+   - The "Expandable Blocks" interface should appear when creating M2A fields
 
 ## 🔧 Troubleshooting
 
@@ -187,6 +185,56 @@ npm update directus-extension-expandable-blocks
 
 ### Docker Update
 Rebuild your Docker image with the latest version.
+
+## 🔀 Migration from Standard M2A
+
+### Quick Migration Steps
+
+Migrating from Directus' standard M2A interface requires **no data changes**:
+
+1. **Install the Extension** (see above)
+2. **Change the Interface Type**
+   - Navigate to Settings → Data Model → Your Collection
+   - Find your M2A field
+   - Change interface from `list-m2a` to `expandable-blocks`
+   - Save changes
+3. **Configure the Interface**
+   - See [[Configuration#complete-interface-options]] for all available options
+   - Set permissions, limits, and display preferences
+4. **Done!** All existing data is preserved
+
+### Feature Comparison
+
+| Feature | Standard M2A | Expandable Blocks |
+|---------|--------------|-------------------|
+| **Inline Editing** | ❌ | ✅ |
+| **Usage Tracking** | ❌ | ✅ |
+| **Add Existing Items** | Limited | ✅ Advanced |
+| **Expand/Collapse** | ❌ | ✅ |
+| **Dirty State Tracking** | Limited | ✅ Full |
+| **Permission Controls** | Basic | ✅ Advanced |
+| **Quick Status Updates** | ❌ | ✅ |
+
+## 📊 Compatibility
+
+### Directus Versions
+- **Directus 11.x**: ✅ Fully supported (recommended)
+- **Directus 10.x**: ✅ Fully supported
+- **Directus 9.x**: ❌ Not supported (requires Vue 3)
+
+### Browser Requirements
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- Mobile: iOS Safari 14+, Chrome Android 90+
+
+---
+
+## 📚 What's Next?
+
+- **[[Configuration]]** - Set up your M2A fields and configure all interface options
+- **[[Architecture Overview|Architecture-Overview]]** - Understand how the extension works
+- **[[Development]]** - For developers who want to customize or contribute
+
+> **Quick Start**: Most users should continue with the [[Configuration]] guide to set up their first expandable blocks field.
 
 ## 🗑️ Uninstallation
 

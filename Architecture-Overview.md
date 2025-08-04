@@ -138,6 +138,180 @@ The refactored architecture reduced complexity from ~1400 lines in a single file
 - **Persistent Settings**: User preferences for drawer width, view mode, and selected fields
 - **API Endpoint**: Backend service for fetching items with relations
 
+## 🌊 Data Flow & State Management
+
+### The M2A Challenge
+
+Directus stores M2A relationships differently than it displays them:
+
+**Storage Format**: `[57, 58, 59]` (junction IDs)  
+**Display Format**: `[{ id: 57, collection: "content_text", item: {...} }]` (full objects)
+
+### Solution: Selective Emitting
+
+```mermaid
+graph TD
+    A[useM2AData.prepareValueForEmit] --> B{Is Block Dirty?}
+    B -->|Yes| C[Emit Full Object]
+    B -->|No| D{Position Changed?}
+    D -->|Yes| C
+    D -->|No| E{Is Temp ID?}
+    E -->|Yes| C
+    E -->|No| F[Emit ID Only]
+```
+
+The `useM2AData` composable implements intelligent selective emitting:
+- Clean blocks → emit ID only
+- Dirty blocks → emit full object
+- Result: Minimal payload size & accurate dirty detection
+
+### Component Lifecycle
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Component
+    participant Watchers
+    participant Directus
+    
+    Note over Component: Mount Phase
+    Component->>Watchers: Setup watchers
+    
+    Note over Directus: Data Arrival
+    Directus->>Component: props.value
+    Component->>Watchers: Process data
+    Watchers->>Component: Store original state
+    
+    Note over User: Interaction
+    User->>Component: Edit block
+    Component->>Component: Update state
+    Component->>Component: Mark dirty
+    Component->>Directus: Emit changes
+    
+    Note over User: Save
+    User->>Directus: Click save
+    Directus->>Directus: Process M2A
+    Directus->>Component: Return saved data
+    Component->>Watchers: Detect save
+    Watchers->>Component: Reset dirty state
+```
+
+### State Management
+
+The extension tracks several critical states through composables:
+
+**useBlockState**:
+- `items`: Current blocks data
+- `blockOriginalStates`: Map for dirty detection
+- `originalItemOrder`: Track position changes
+- `expandedBlocks`: UI expansion state
+
+**useBlockWatchers**:
+- Monitors props changes
+- Detects save completion
+- Handles discard operations
+- Manages timing and synchronization
+
+**useM2AData**:
+- Transforms between storage and display formats
+- Prepares data for emission
+- Handles selective emitting based on dirty state
+
+### Critical Timing
+
+Data must be processed in watchers, not in mount:
+
+```typescript
+// ❌ Wrong - Manual timing management
+onMounted(() => {
+  processData(props.value); // Often null!
+});
+
+// ✅ Correct - Handled by useBlockWatchers composable
+watch(() => props.value, (newValue) => {
+  if (newValue) {
+    actions.processInitialData(newValue);
+  }
+}, { immediate: true });
+```
+
+## 🔌 API Integration
+
+### Native Integration Principle
+
+Instead of custom API calls, the extension works **within** Directus' native form system:
+
+```typescript
+// ❌ Traditional approach - bypass Directus
+await api.post('/items/blocks', blockData)
+
+// ✅ Our approach - emit to Directus
+emit('input', preparedData)
+```
+
+### Store Integration
+
+```mermaid
+graph TB
+    subgraph "Composables"
+        BA[useBlockActions]
+        M2A[useM2AData]
+        UI[useUIHelpers]
+    end
+    
+    subgraph "Directus Stores"
+        FS[Fields Store<br/>Field configs]
+        RS[Relations Store<br/>M2A structure]
+        PS[Permissions Store<br/>Access control]
+        CS[Collections Store<br/>Metadata]
+        NS[Notifications Store<br/>User feedback]
+    end
+    
+    BA --> PS & NS
+    M2A --> RS & FS
+    UI --> CS
+```
+
+**Key Store Interactions:**
+1. **Relations Store** - M2A structure and sort fields
+2. **Fields Store** - Field configurations
+3. **Permissions Store** - CRUD permissions
+4. **Collections Store** - Icons and display templates
+5. **Notifications Store** - Success/error messages
+
+### Backend API Endpoint
+
+The extension includes a backend API for advanced functionality:
+
+```
+/expandable-blocks-api/:collection/:action
+```
+
+**Available Actions:**
+- `search` - Full-text search with permissions
+- `items` - Get items with relations
+- `fields` - Get available fields for table view
+- `metadata` - Collection structure and searchable fields
+
+**Example:**
+```typescript
+GET /expandable-blocks-api/content_text/search?q=marketing&limit=20
+
+// Response
+{
+  items: [...],
+  totalCount: 150,
+  filteredCount: 20
+}
+```
+
 ---
 
-> **Next**: Learn about the [[Data Flow]] or explore [[Development]] guide
+## 📚 Related Documentation
+
+- **[[Configuration]]** - Learn how to configure the interface options
+- **[[Development]]** - Set up development environment and contribute
+- **[[Security]]** - Understand security measures and best practices
+- **[[Installation]]** - Installation and setup instructions
+
+> **Back to**: [[Home]]
