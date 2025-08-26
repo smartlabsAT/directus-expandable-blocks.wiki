@@ -15,7 +15,11 @@ This guide covers all installation methods for the Directus Expandable Blocks ex
 The easiest way to install is through npm:
 
 ```bash
+# Install the interface extension (required)
 npm install directus-extension-expandable-blocks
+
+# Install the API extension (optional, for usage tracking)
+npm install directus-extension-expandable-blocks-api
 ```
 
 After installation, restart your Directus instance:
@@ -23,6 +27,8 @@ After installation, restart your Directus instance:
 ```bash
 npx directus start
 ```
+
+> **Note**: The API extension is optional. It enables advanced usage tracking features like seeing where items are used before deletion. The interface works perfectly without it.
 
 ### Manual Installation
 
@@ -56,8 +62,11 @@ For Docker-based Directus installations:
 ```dockerfile
 FROM directus/directus:latest
 
-# Install the extension
+# Install the interface extension (required)
 RUN npm install directus-extension-expandable-blocks
+
+# Install the API extension (optional, for usage tracking)
+RUN npm install directus-extension-expandable-blocks-api
 ```
 
 #### Option 2: Using Docker Compose
@@ -123,12 +132,48 @@ For development or customization:
    npm run dev
    ```
 
+## 🔌 API Extension (Optional)
+
+The Expandable Blocks API is a **separate, optional extension** that adds advanced usage tracking capabilities.
+
+### What the API Extension Provides
+
+- 🔍 **Usage Tracking**: See where each item is used across your entire Directus instance
+- ⚠️ **Safe Deletion**: Get warnings before deleting items that are referenced elsewhere
+- 🔗 **Junction Support**: Properly track M2A relationships with junction tables
+- 📊 **Reference Counting**: See how many times an item is used
+
+### Installing the API Extension
+
+```bash
+# Via NPM
+npm install directus-extension-expandable-blocks-api
+
+# Via Docker
+RUN npm install directus-extension-expandable-blocks-api
+```
+
+### Do You Need the API Extension?
+
+**You should install it if:**
+- You want to prevent accidental deletion of referenced content
+- You need to track where items are used
+- You work with complex content relationships
+
+**You can skip it if:**
+- You only need basic block editing functionality
+- You don't need usage tracking
+- You're comfortable managing references manually
+
+> **Important**: The interface works perfectly without the API extension. When the API is not installed, you'll see a warning when deleting items that usage cannot be verified.
+
 ## ✅ Verify Installation
 
 1. **Check Admin Interface**
    - Log into Directus Admin Panel
    - Navigate to Settings → Extensions
    - Look for "Expandable Blocks" in the Interfaces section
+   - If API is installed, look for "expandable-blocks-api" in the Endpoints section
 
 2. **Next Steps**
    - Ready to configure? See the [[Configuration]] guide for setting up your first M2A field
@@ -205,15 +250,16 @@ Migrating from Directus' standard M2A interface requires **no data changes**:
 
 ### Feature Comparison
 
-| Feature | Standard M2A | Expandable Blocks |
-|---------|--------------|-------------------|
-| **Inline Editing** | ❌ | ✅ |
-| **Usage Tracking** | ❌ | ✅ |
-| **Add Existing Items** | Limited | ✅ Advanced |
-| **Expand/Collapse** | ❌ | ✅ |
-| **Dirty State Tracking** | Limited | ✅ Full |
-| **Permission Controls** | Basic | ✅ Advanced |
-| **Quick Status Updates** | ❌ | ✅ |
+| Feature | Standard M2A | Expandable Blocks | Requires API |
+|---------|--------------|-------------------|---------------|
+| **Inline Editing** | ❌ | ✅ | No |
+| **Usage Tracking** | ❌ | ✅ | **Yes** |
+| **Add Existing Items** | Limited | ✅ Advanced | No |
+| **Expand/Collapse** | ❌ | ✅ | No |
+| **Dirty State Tracking** | Limited | ✅ Full | No |
+| **Permission Controls** | Basic | ✅ Advanced | No |
+| **Quick Status Updates** | ❌ | ✅ | No |
+| **Safe Deletion** | ❌ | ✅ | **Yes** |
 
 ## 📊 Compatibility
 

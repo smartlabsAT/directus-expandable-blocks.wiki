@@ -1,6 +1,8 @@
 # Architecture Overview
 
-The Expandable Blocks extension is a Vue 3 bundle extension for Directus that combines an interface and API endpoint. It enables inline editing of M2A (Many-to-Any) relationships while integrating seamlessly with Directus' native save system.
+The Expandable Blocks extension is a Vue 3 interface extension for Directus that enables inline editing of M2A (Many-to-Any) relationships while integrating seamlessly with Directus' native save system.
+
+> **Note:** As of v1.0.0, the API functionality has been separated into an optional [API extension](https://www.npmjs.com/package/directus-extension-expandable-blocks-api) for better modularity and optional usage tracking features.
 
 ## 🎯 Core Concept
 
@@ -122,10 +124,7 @@ src/
 │   ├── ItemSelectorTable.vue
 │   └── ...
 ├── composables/          # Business logic (7 composables)
-├── api/                  # Backend API endpoint
-│   ├── api.ts           # Main endpoint
-│   ├── services/        # Business logic services
-│   └── utils/           # API utilities
+├── services/             # Service layer (API client, relation checker)
 ├── utils/                # Helper functions
 └── types/                # TypeScript definitions
 ```
@@ -136,7 +135,7 @@ The refactored architecture reduced complexity from ~1400 lines in a single file
 - **Table View**: Alternative view with sortable columns and field selection
 - **Advanced Search**: Full-text search with field-specific filtering (e.g., `title:"search term"`)
 - **Persistent Settings**: User preferences for drawer width, view mode, and selected fields
-- **API Endpoint**: Backend service for fetching items with relations
+- **API Client Service**: Optional integration with external API for usage tracking
 
 ## 🌊 Data Flow & State Management
 
@@ -235,11 +234,11 @@ watch(() => props.value, (newValue) => {
 }, { immediate: true });
 ```
 
-## 🔌 API Integration
+## 🔌 Native Directus Integration
 
 ### Native Integration Principle
 
-Instead of custom API calls, the extension works **within** Directus' native form system:
+Instead of custom save logic, the extension works **within** Directus' native form system:
 
 ```typescript
 // ❌ Traditional approach - bypass Directus
@@ -248,6 +247,13 @@ await api.post('/items/blocks', blockData)
 // ✅ Our approach - emit to Directus
 emit('input', preparedData)
 ```
+
+### Optional API Extension
+
+For advanced usage tracking features, you can install the separate [API extension](https://www.npmjs.com/package/directus-extension-expandable-blocks-api):
+
+- **Without API**: All core features work using native Directus API
+- **With API**: Adds usage tracking, reference detection, and safe deletion warnings
 
 ### Store Integration
 
@@ -279,28 +285,36 @@ graph TB
 4. **Collections Store** - Icons and display templates
 5. **Notifications Store** - Success/error messages
 
-### Backend API Endpoint
+### External API Extension (Optional)
 
-The extension includes a backend API for advanced functionality:
+The optional [API extension](https://github.com/smartlabsAT/directus-expandable-blocks-api) provides usage tracking and advanced features:
 
 ```
-/expandable-blocks-api/:collection/:action
+/expandable-blocks-api/health           # API availability check
+/expandable-blocks-api/:collection/detail    # Item details with usage info
+/expandable-blocks-api/:collection/search    # Advanced search (optional)
+/expandable-blocks-api/:collection/metadata  # Collection metadata (optional)
 ```
 
-**Available Actions:**
-- `search` - Full-text search with permissions
-- `items` - Get items with relations
-- `fields` - Get available fields for table view
-- `metadata` - Collection structure and searchable fields
+**Primary Purpose:**
+- Track where items are used across collections
+- Provide safe deletion warnings
+- Handle junction table relationships
 
 **Example:**
 ```typescript
-GET /expandable-blocks-api/content_text/search?q=marketing&limit=20
-
-// Response
+POST /expandable-blocks-api/content_text/detail
 {
-  items: [...],
-  totalCount: 150,
+  ids: ["item-123"],
+  fields: ["*.*"]
+}
+
+// Response with usage tracking
+{
+  data: [{
+    id: "item-123",
+    usage_locations: [...],
+    usage_summary: { total_count: 3, can_delete: false }
   filteredCount: 20
 }
 ```

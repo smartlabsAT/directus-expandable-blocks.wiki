@@ -4,6 +4,18 @@ All notable changes to the Directus Expandable Blocks extension are documented h
 
 ## [Unreleased]
 
+### Changed
+- **Separated API Extension**: The API functionality has been moved to a separate, optional extension package [`directus-extension-expandable-blocks-api`](https://www.npmjs.com/package/directus-extension-expandable-blocks-api)
+  - Interface now works independently using native Directus API
+  - API extension is optional for advanced usage tracking features
+  - Better modularity and reduced bundle size
+  - Cleaner separation of concerns
+
+### Fixed
+- Block deletion now works without API extension (shows appropriate warning)
+- Reference counting correctly handles multiple usages on same page
+- Checkbox grouping issue when same block appears multiple times
+
 ## [1.1.0] - 2025-08-04
 
 > **🔥 Major Release with 90+ commits, 30+ new features, and Usage References & Tracking system!**
